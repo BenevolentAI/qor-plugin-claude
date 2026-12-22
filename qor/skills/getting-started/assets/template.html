@@ -1,0 +1,328 @@
+<title>Qor Getting Started</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Roboto+Mono:wght@400;500&family=Roboto+Serif:opsz,wght@8..144,400;8..144,500;8..144,600&display=swap">
+<style>
+/* Layout: a field guide — one reading column of sections, each opening with a mint-ruled label;
+   numbers up top, then what Qor makes, then what you can ask for on top of it. */
+:root {
+  --ink: #000000;
+  --mint: #6EE6B9;
+  --green: #0B8A5F;
+  --caution: #A8620C;
+  --paper: #FFFFFF;
+  --surface: #F7FAF9;
+  --mint-tint: #F0FCF8;
+  --rule: #E2EDE9;
+  --rule-strong: #C5D3CE;
+  --text: #0A0F0D;
+  --muted: #58646A;
+  --t-cl: #0B6E4D;
+  --t-bdl: #2EBE8C;
+  --t-ir: #5B7C99;
+  --t-old: #A9B6BC;
+  --imp-low: #58646A;
+  --imp-med: #A8620C;
+  --imp-high: #B3261E;
+  --f-display: "Roboto Serif", Georgia, "Times New Roman", serif;
+  --f-body: "Roboto", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  --f-mono: "Roboto Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --ink: #FFFFFF; --green: #6EE6B9; --caution: #E6A45A;
+    --paper: #07110D; --surface: #0C1813; --mint-tint: #0F2A20;
+    --rule: #1D3129; --rule-strong: #2F4A3F; --text: #EAF3EF; --muted: #93A59D;
+    --t-cl: #6EE6B9; --t-bdl: #2EA57A; --t-ir: #8FB0CC; --t-old: #4A5A55;
+    --imp-low: #93A59D; --imp-med: #E6A45A; --imp-high: #F2857D;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --ink: #FFFFFF; --green: #6EE6B9; --caution: #E6A45A;
+  --paper: #07110D; --surface: #0C1813; --mint-tint: #0F2A20;
+  --rule: #1D3129; --rule-strong: #2F4A3F; --text: #EAF3EF; --muted: #93A59D;
+  --t-cl: #6EE6B9; --t-bdl: #2EA57A; --t-ir: #8FB0CC; --t-old: #4A5A55;
+  --imp-low: #93A59D; --imp-med: #E6A45A; --imp-high: #F2857D;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { background: var(--paper); color: var(--text); font-family: var(--f-body); font-size: 15px; line-height: 1.55; }
+.wrap { max-width: 1080px; margin: 0 auto; padding-block: 28px 64px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: flex; flex-direction: column; gap: 56px; }
+h1, h2, h3 { font-family: var(--f-display); font-weight: 500; color: var(--ink); text-wrap: balance; margin: 0; }
+h1 { font-size: clamp(30px, 5vw, 44px); line-height: 1.1; letter-spacing: -0.01em; }
+h2 { font-size: 26px; line-height: 1.2; }
+h3 { font-size: 19px; line-height: 1.3; }
+p { margin: 0; }
+a { color: var(--green); }
+button { font: inherit; }
+:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
+.mono { font-family: var(--f-mono); }
+.num { font-variant-numeric: tabular-nums; }
+.label { font-family: var(--f-mono); font-size: 11.5px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+
+/* header */
+.top { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+.logo { display: inline-flex; align-items: baseline; gap: 10px; color: var(--ink); }
+.logo svg { height: 30px; width: auto; position: relative; top: 6.75px; } /* wordmark baseline (y=31 of 40) sits 6.75px above the SVG's bottom edge; this puts it on the label's baseline */
+.hero { display: grid; gap: 18px; margin-top: -28px; } /* 28px below the header instead of the 56px section gap */
+.lede { font-size: 17px; max-width: 64ch; color: var(--text); }
+.lede strong { font-weight: 500; }
+.orgs { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.chip { border: 1px solid var(--rule-strong); background: transparent; color: var(--text); border-radius: 999px;
+  padding: 5px 12px; font-size: 13px; cursor: pointer; }
+.chip[aria-pressed="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.chip:hover { border-color: var(--green); }
+
+.live { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 13px; color: var(--muted); }
+.ldot { width: 8px; height: 8px; border-radius: 50%; background: var(--t-old); flex: none; }
+.ldot.on { background: var(--mint); box-shadow: 0 0 0 3px color-mix(in srgb, var(--mint) 30%, transparent); }
+.ldot.wait { background: var(--caution); }
+.lnote { color: var(--text); }
+.ldetail { flex-basis: 100%; font-family: var(--f-mono); font-size: 12px; color: var(--muted); overflow-wrap: anywhere; }
+@media (prefers-reduced-motion: no-preference) { .ldot.wait { animation: pulse 1.2s ease-in-out infinite; } @keyframes pulse { 50% { opacity: .35; } } }
+
+/* section heads */
+.sec { display: grid; gap: 22px; }
+.sec-head { display: grid; gap: 6px; border-top: 2px solid var(--mint); padding-top: 14px; }
+.sec-head p { color: var(--muted); max-width: 70ch; }
+
+/* stats */
+.stats { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1px; background: var(--rule); border: 1px solid var(--rule); }
+.stat { background: var(--paper); padding: 18px 18px 16px; display: grid; gap: 4px; align-content: start; }
+.stat b { font-family: var(--f-display); font-weight: 500; font-size: 40px; line-height: 1; color: var(--ink); font-variant-numeric: tabular-nums; }
+.stat span { font-size: 13px; color: var(--muted); }
+
+/* how it works */
+
+/* updates */
+.feed { display: grid; gap: 0; border-top: 1px solid var(--rule); }
+.upd { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 16px; padding: 16px 0; border-bottom: 1px solid var(--rule); }
+.upd .when { font-family: var(--f-mono); font-size: 12px; color: var(--muted); display: grid; gap: 6px; align-content: start; }
+.upd .body { display: grid; gap: 6px; min-width: 0; }
+.upd .meta { font-size: 13px; color: var(--muted); }
+.upd .head { font-weight: 500; color: var(--ink); }
+.upd .sum { font-size: 14px; }
+.upd .src { font-size: 13px; overflow-wrap: anywhere; }
+.pill { display: inline-flex; align-items: center; gap: 6px; font-family: var(--f-mono); font-size: 11px; letter-spacing: 0.05em;
+  text-transform: uppercase; padding: 2px 8px; border-radius: 999px; border: 1px solid currentColor; width: fit-content; }
+.imp-low { color: var(--imp-low); } .imp-medium { color: var(--imp-med); } .imp-high { color: var(--imp-high); }
+.tpill { font-family: var(--f-mono); font-size: 11px; padding: 2px 7px; border-radius: 3px; color: var(--paper); white-space: nowrap; }
+.tp-CL { background: var(--t-cl); } .tp-BDL { background: var(--t-bdl); } .tp-IR { background: var(--t-ir); } .tp-OLD { background: var(--t-old); } .tp-IP, .tp-SE, .tp-TF { background: var(--t-ir); }
+
+.cta { margin-top: auto; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 10px 14px; border-radius: 4px;
+  background: var(--ink); color: var(--paper); text-decoration: none; font-weight: 500; font-size: 14px; }
+.cta:hover { background: var(--green); color: var(--paper); }
+.legacy { font-size: 13px; color: var(--muted); }
+
+/* prompts */
+.pgroups { display: grid; gap: 34px; }
+.pgroup { display: grid; gap: 14px; }
+.pgroup > p { color: var(--muted); font-size: 14px; max-width: 70ch; }
+.prompts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.prompt { background: var(--surface); border: 1px solid var(--rule); border-radius: 6px; padding: 16px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.prompt .what { font-size: 13px; color: var(--muted); }
+.prompt blockquote { margin: 0; font-family: var(--f-display); font-size: 16px; line-height: 1.45; color: var(--ink); border-left: 2px solid var(--mint); padding-left: 12px; }
+.prompt .foot { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: auto; }
+.prompt .needs { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; font-size: 12px; color: var(--muted); }
+.copy { border: 1px solid var(--rule-strong); background: var(--paper); color: var(--text); border-radius: 4px; padding: 5px 10px; font-size: 13px; cursor: pointer; }
+.copy:hover { border-color: var(--green); }
+.copy.done { border-color: var(--green); color: var(--green); }
+
+/* library */
+.libbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.libbar input { flex: 1 1 240px; min-width: 0; padding: 8px 12px; border: 1px solid var(--rule-strong); border-radius: 4px; background: var(--paper); color: var(--text); font: inherit; }
+.tablewrap { overflow: auto; max-height: 560px; border: 1px solid var(--rule); border-radius: 6px; }
+table { border-collapse: collapse; width: 100%; min-width: 640px; font-size: 14px; }
+th, td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+th { font-family: var(--f-mono); font-weight: 400; font-size: 11.5px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); background: var(--surface); position: sticky; top: 0; }
+tbody tr:last-child td { border-bottom: 0; }
+td.date { font-family: var(--f-mono); font-size: 12.5px; white-space: nowrap; color: var(--muted); }
+.empty { padding: 20px; color: var(--muted); text-align: center; }
+footer { font-size: 12.5px; color: var(--muted); border-top: 1px solid var(--rule); padding-top: 14px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+
+/* what Qor can see and do */
+.can { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; background: var(--rule); border: 1px solid var(--rule); border-radius: 6px; overflow: hidden; }
+.can div { background: var(--surface); padding: 14px 16px; display: grid; gap: 4px; align-content: start; font-size: 14px; }
+.can b { font-family: var(--f-display); font-weight: 500; font-size: 17px; color: var(--ink); }
+.can .never b { color: var(--caution); }
+
+/* role switch and prompt groups */
+.askpill { font-family: var(--f-mono); font-size: 11px; letter-spacing: 0.04em; text-transform: uppercase; color: var(--caution);
+  border: 1px solid currentColor; border-radius: 999px; padding: 2px 8px; white-space: nowrap; }
+.more { border-top: 1px solid var(--rule); padding-top: 14px; }
+.more summary { cursor: pointer; font-weight: 500; color: var(--green); width: fit-content; }
+.more[open] summary { margin-bottom: 22px; }
+.more .pgroups { gap: 28px; }
+
+/* empty account */
+.emptybox { border: 1px dashed var(--rule-strong); border-radius: 6px; padding: 26px; display: grid; gap: 16px; background: var(--surface); }
+.emptybox > p { color: var(--muted); max-width: 64ch; }
+
+/* v2: where you are, compact trust strip, use-case tabs */
+.stat.allow { background: var(--mint-tint); }
+/* sits closer to the intro and the section below than other sections do (56px gap - 32px = 24px) */
+.trust { margin-block: -32px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 22px; padding: 12px 16px; border: 1px solid var(--rule); border-radius: 6px; background: var(--surface); font-size: 13.5px; }
+.trust ul { margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 6px 22px; }
+.trust b { font-weight: 500; color: var(--ink); }
+.trust .never b { color: var(--caution); }
+.tabs { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; }
+.tab { text-align: left; display: grid; gap: 4px; align-content: start; padding: 14px 16px; border: 1px solid var(--rule-strong); border-radius: 6px;
+  background: var(--paper); color: var(--text); cursor: pointer; border-top: 3px solid var(--rule-strong); }
+.tab:hover { border-color: var(--green); }
+.tab[aria-selected="true"] { border-color: var(--ink); border-top-color: var(--mint); background: var(--surface); }
+.tab.add { border-style: dashed; border-top-style: dashed; }
+.tab .tname { font-family: var(--f-display); font-size: 17px; color: var(--ink); }
+.tab .tq { font-size: 13px; color: var(--muted); }
+.trust.ways { margin-block: 0; }
+.moregrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+.usecard { display: grid; gap: 10px; align-content: start; padding: 16px; border: 1px solid var(--rule-strong); border-radius: 6px; background: var(--paper); min-width: 0; }
+.usecard h3 { font-family: var(--f-display); font-weight: 500; font-size: 17px; color: var(--ink); margin: 0; }
+.usecard .tq { font-size: 13px; color: var(--muted); margin: 0; }
+.feed.capped { overflow-y: auto; padding-right: 6px; border-bottom: 1px solid var(--rule); }
+.tab .tuses { font-size: 12px; color: var(--green); margin-top: 2px; }
+.jobtag { font-family: var(--f-mono); font-size: 10.5px; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); border: 1px solid var(--rule-strong); border-radius: 3px; padding: 1px 5px; vertical-align: middle; }
+.panel { display: grid; gap: 22px; }
+.inside { font-size: 14px; color: var(--muted); max-width: 80ch; }
+.inside b { color: var(--text); font-weight: 500; }
+.pointnote { font-size: 13px; color: var(--muted); }
+.pointnote b { color: var(--text); font-weight: 500; }
+.note { font-size: 14px; color: var(--muted); }
+.howline { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; font-size: 13.5px; color: var(--muted); }
+.howline b { display: block; color: var(--ink); font-weight: 500; font-size: 14px; }
+.howline .n { font-family: var(--f-mono); font-size: 12px; color: var(--green); }
+.howline > div { display: grid; gap: 4px; align-content: start; }
+.howline .hd { display: flex; align-items: center; gap: 10px; margin-bottom: 4px; }
+.pic { width: 34px; height: 34px; border-radius: 8px; background: var(--mint-tint); color: var(--green); display: grid; place-items: center; flex: none;
+  border: 1px solid color-mix(in srgb, var(--mint) 45%, transparent); }
+.pic svg { width: 19px; height: 19px; display: block; }
+.prompt .hd { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.pic .fi { fill: var(--mint); fill-opacity: .45; stroke: none; }
+.pic.big { width: 48px; height: 48px; border-radius: 10px; margin-bottom: 8px; }
+.pic.big svg { width: 28px; height: 28px; }
+.tab[aria-selected="true"] .pic.big { background: var(--paper); border-color: var(--mint); }
+
+@media (max-width: 900px) {
+  .howline { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .can { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 620px) {
+  .can { grid-template-columns: 1fr; }
+  .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .stat b { font-size: 32px; }
+  .prompts { grid-template-columns: 1fr; }
+  .upd { grid-template-columns: 1fr; gap: 8px; }
+}
+@media (prefers-reduced-motion: no-preference) { .chip, .copy, .cta { transition: background .15s, border-color .15s, color .15s; } }
+.ldot.snap { background: var(--t-old); }
+/* one colour per briefing type, in the order of Qor's list of types (first three are the original Qor colours) */
+:root { --t3: #7A5C99; --t4: #A8620C; --t5: #2C7FB8; --t6: #8A6D3B; --t7: #B3261E; --t8: #3E8E7E; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --t3: #B79AD6; --t4: #E6A45A; --t5: #7FB8E0; --t6: #CDB27A; --t7: #F2857D; --t8: #7CC9B8; } }
+:root[data-theme="dark"] { --t3: #B79AD6; --t4: #E6A45A; --t5: #7FB8E0; --t6: #CDB27A; --t7: #F2857D; --t8: #7CC9B8; }
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <span class="logo" aria-label="Qor">
+      <svg viewBox="0 0 72 40" role="img" aria-hidden="true"><text x="0" y="31" fill="currentColor" font-family="Roboto, Segoe UI, Arial, sans-serif" font-size="36" font-weight="700" letter-spacing="-1">Qor</text><circle cx="65" cy="28.5" r="3.6" fill="#6EE6B9"/></svg>
+      <span class="label">Getting started</span>
+    </span>
+    <div class="live" id="live" role="status" aria-live="polite"></div>
+  </header>
+
+  <section class="hero">
+    <h1>Your competitive intelligence, ready to work with in Claude</h1>
+    <p class="lede" id="lede"></p>
+  </section>
+
+  <section class="trust" aria-label="What Qor can see and do">
+    <span class="label">What Qor can see and do</span>
+    <ul>
+      <li><b>Reads</b> your organisation's briefings and sources</li>
+      <li><b>Asks first</b> before creating a briefing</li>
+      <li class="never"><b>Never</b> edits or deletes briefings</li>
+      <li><b>Logs</b> each request and its intent</li>
+    </ul>
+  </section>
+
+  <section class="sec has-data" aria-labelledby="h-where">
+    <div class="sec-head"><span class="label">At a glance</span><h2 id="h-where">Your organisation</h2>
+      <p id="where-note"></p></div>
+    <div class="stats" id="stats"></div>
+  </section>
+
+  <section class="sec has-data" aria-labelledby="h-lib">
+    <div class="sec-head"><span class="label">Library</span><h2 id="h-lib">Your organisation's briefings</h2></div>
+    <div class="libbar">
+      <label for="q" class="label" hidden>Search briefings</label>
+      <input id="q" type="search" placeholder="Search briefing or organisation">
+      <div class="orgs" id="tfilter" role="group" aria-label="Filter by use case"></div>
+    </div>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Briefing</th><th>Use case</th><th>Organisation</th><th>Latest version</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table></div>
+    <p class="legacy" id="legacy"></p>
+  </section>
+
+  <section class="sec has-data" aria-labelledby="h-live" id="live-sec">
+    <div class="sec-head"><span class="label">Live from your briefings</span><h2 id="h-live">Latest updates</h2>
+      <p>Each one was triggered by a news item.</p></div>
+    <div class="feed" id="feed"></div>
+  </section>
+
+  <section class="sec has-data" aria-labelledby="h-use" id="prompts-sec">
+    <div class="sec-head"><span class="label">Use cases</span><h2 id="h-use">What do you want to work on?</h2></div>
+    <div class="tabs" role="tablist" aria-label="Use cases" id="tabs"></div>
+    <div class="panel" role="tabpanel" aria-labelledby="h-use">
+      <p class="inside" id="inside"></p>
+      <p class="pointnote">Copy a prompt into a new chat. <b>Qor only reads</b>; prompts that create a briefing <b>ask you first</b>.</p>
+      <div class="pgroups" id="pgroups"></div>
+      <details class="more" id="more-wrap"><summary id="more-sum">More</summary><div class="pgroups" id="more"></div></details>
+    </div>
+  </section>
+
+  <section class="sec has-data" aria-labelledby="h-moreq" id="moreq-sec">
+    <div class="sec-head"><span class="label">More with Qor</span><h2 id="h-moreq">Other things you can do with Qor</h2>
+      <p>Each of these requires a new briefing.</p></div>
+    <div class="trust ways">
+      <span class="label">How to create one</span>
+      <ul>
+        <li><b>In Claude</b> copy a prompt below into a new chat</li>
+        <li><b>In the Qor app</b> go to Briefings, then Create a briefing</li>
+        <li><b>Uses</b> one briefing from your organisation's allowance</li>
+        <li><b>Takes</b> up to 2 hours; Qor emails you when it's ready</li>
+      </ul>
+    </div>
+    <div class="moregrid" id="moreq"></div>
+  </section>
+
+  <section class="sec" aria-labelledby="h-empty" id="empty-sec" hidden>
+    <div class="emptybox">
+      <h2 id="h-empty">You don't have a briefing yet</h2>
+      <p>Pick a briefing type to start with. Creating one uses one briefing from your organisation's allowance and takes up to 2 hours.</p>
+      <div class="moregrid" id="empty-actions"></div>
+    </div>
+  </section>
+
+  <section class="sec has-data" aria-labelledby="h-how">
+    <div class="sec-head"><span class="label">How it fits together</span><h2 id="h-how">From briefing to finished work</h2></div>
+    <div class="howline">
+      <div><span class="hd"><span class="pic" data-ic="newdoc"></span><span class="n">1</span></span><b>Create</b>A briefing, in Qor or by asking Claude.</div>
+      <div><span class="hd"><span class="pic" data-ic="refresh"></span><span class="n">2</span></span><b>Qor keeps it current</b>News triggers an update.</div>
+      <div><span class="hd"><span class="pic" data-ic="chat"></span><span class="n">3</span></span><b>Ask Claude</b>It reads your briefings in Qor.</div>
+      <div><span class="hd"><span class="pic" data-ic="stack"></span><span class="n">4</span></span><b>Build on top</b>Slides, tables, summaries. Not saved back to Qor.</div>
+    </div>
+  </section>
+
+  <footer><span id="foot-l"></span><span>Data from Qor</span></footer>
+</div>
+
+<script>
+/*__PAGE_JS__*/
+</script>

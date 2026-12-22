@@ -1,0 +1,14 @@
+{
+  "name": "qor",
+  "owner": {
+    "name": "BenevolentAI"
+  },
+  "description": "Qor.one plugins for Claude.",
+  "plugins": [
+    {
+      "name": "qor",
+      "source": "./qor",
+      "description": "Sourced, always-current biopharma briefings for BD, competitive intelligence, strategy and investment teams. New to Qor? Say \"Get me started with Qor\"."
+    }
+  ]
+}

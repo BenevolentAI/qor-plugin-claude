@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "Qor": {
+      "type": "http",
+      "url": "https://mcp.qor.one/mcp"
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "name": "qor",
+  "displayName": "Qor",
+  "version": "1.0.0",
+  "description": "Sourced, always-current biopharma briefings for BD, competitive intelligence, strategy and investment teams. New to Qor? Say \"Get me started with Qor\".",
+  "author": {
+    "name": "BenevolentAI",
+    "url": "https://www.qor.one"
+  },
+  "homepage": "https://www.qor.one",
+  "privacyPolicyUrl": "https://trust.qor.one/",
+  "icon": "./.claude-plugin/icon.png"
+}
